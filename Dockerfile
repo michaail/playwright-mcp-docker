@@ -1,17 +1,19 @@
 # Specify Playwright MCP as base image
 FROM mcr.microsoft.com/playwright/mcp:latest
 
-# Set environment variables
+
+# Set default environment variables
 ENV DISPLAY=:1 \
     VNC_PORT=5901 \
     NOVNC_PORT=6901 \
-    VNC_RESOLUTION=1280x720
+    VNC_RESOLUTION=1280x720 \
+    PLAYWRIGHT_VIEWPORT_SIZE=1024,720
 
 # Switch to root user for package installation
 USER root
 
 # Install required packages
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y  \
     xvfb \
     fluxbox \
     xterm \

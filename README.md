@@ -74,6 +74,30 @@ Example:
 
 For more details, see the [official documentation](https://github.com/microsoft/playwright-mcp?tab=readme-ov-file#configuration-file).
 
+
+### docker-compose.yml
+
+#### Environment Variables
+
+You can customize the container behavior using the following environment variables in `docker-compose.yml`:
+
+```yaml
+environment:
+  - VNC_RESOLUTION=1920x1080
+  - PLAYWRIGHT_VIEWPORT_SIZE=1920,1080
+  - VNC_PASSWORD=secret
+  - NOVNC_PORT=6901
+```
+
+- **VNC_RESOLUTION**: Sets the resolution for the VNC server (**desktop size**, default: `1280x720`). Example: `1920x1080`.
+- **PLAYWRIGHT_VIEWPORT_SIZE**: Sets the viewport size for the Playwright browser (**browser window size**, default: `1024,720`). Example: `1920,1080`.
+- **VNC_PASSWORD**: Sets the password for VNC access. If not set, VNC authentication is disabled (no password required).
+- **NOVNC_PORT**: Changes the port for noVNC (default: `6901`). If you modify this value, you must also update the corresponding port mapping in the `ports` section:
+  ```yaml
+  ports:
+    - "6901:6901" # noVNC
+  ```
+
 ## License
 
 MIT License

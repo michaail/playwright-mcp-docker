@@ -4,12 +4,7 @@
     "launchOptions": {
       "executablePath": "/usr/local/bin/chrome-wrapper.sh"
     },
-    "contextOptions": {
-      "viewport": {
-        "width": 1280,
-        "height": 1080
-      }
-    }
+    "contextOptions": {}
   },
   "server": {
     "host": "0.0.0.0",

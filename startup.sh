@@ -4,11 +4,19 @@
 trap 'kill -TERM $PID_VNC $PID_NOVNC; wait; exit' TERM INT
 
 # Start vncserver
-vncserver ${DISPLAY} \
+if [ -n "${VNC_PASSWORD}" ]; then
+  # Create VNC password file
+  mkdir -p ~/.vnc
+  echo "${VNC_PASSWORD}" | vncpasswd -f > ~/.vnc/passwd
+  chmod 600 ~/.vnc/passwd
+  EXTRA_OPTS=""
+else
+  EXTRA_OPTS="-SecurityTypes None -I-KNOW-THIS-IS-INSECURE"
+fi
+
+vncserver ${DISPLAY} ${EXTRA_OPTS} \
   -fg \
   -localhost no \
-  -SecurityTypes None \
-  -I-KNOW-THIS-IS-INSECURE \
   -geometry ${VNC_RESOLUTION} \
   -xstartup /usr/local/bin/xstartup &
 PID_VNC=$!
@@ -42,6 +50,7 @@ echo "Starting Playwright MCP application with full options..."
 # Start Playwright MCP with full options
 exec node /app/cli.js \
     --config /config/config.json \
+    --viewport-size "${PLAYWRIGHT_VIEWPORT_SIZE}" \
     --no-sandbox
 
 # Wait for main process vncserver to exit
